@@ -1,121 +1,134 @@
-import React from 'react';
-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
+import React from "react";
+import {
+  BarChart,
+  Bar,
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  PieChart,
+  Pie,
+  Cell,
+} from "recharts";
 
 const MetricsChart = ({ metrics = {} }) => {
-  const COLORS = ['#0ea5e9', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const qualityScore = metrics.qualityScore || 0;
 
-  // Prepare data for complexity chart
   const complexityData = [
-    { name: 'Cyclomatic', value: metrics.cyclomaticComplexity || 0 },
-    { name: 'Cognitive', value: metrics.cognitiveComplexity || 0 },
+    { name: "Cyclomatic", value: metrics.cyclomaticComplexity || 0 },
+    { name: "Cognitive", value: metrics.cognitiveComplexity || 0 },
   ];
 
-  // Prepare data for code metrics
   const codeMetricsData = [
-    { name: 'Lines of Code', value: metrics.linesOfCode || 0 },
-    { name: 'Comment Lines', value: metrics.commentLines || 0 },
-    { name: 'Blank Lines', value: metrics.blankLines || 0 },
+    { name: "Lines of Code", value: metrics.linesOfCode || 0 },
+    { name: "Comment Lines", value: metrics.commentLines || 0 },
+    { name: "Blank Lines", value: metrics.blankLines || 0 },
   ];
 
-  // Prepare data for quality score pie chart
   const qualityData = [
-    { name: 'Quality Score', value: metrics.qualityScore || 0 },
-    { name: 'Remaining', value: 100 - (metrics.qualityScore || 0) },
+    { name: "Quality Score", value: qualityScore },
+    { name: "Remaining", value: Math.max(0, 100 - qualityScore) },
   ];
+
+  const metricCards = [
+    ["Functions", metrics.functionCount || 0],
+    ["Classes", metrics.classCount || 0],
+    ["Maintainability", `${metrics.maintainabilityIndex || 0}%`],
+    ["Test Coverage", `${metrics.testCoverage || 0}%`],
+    ["Duplication", `${metrics.duplicationPercentage || 0}%`],
+    ["Technical Debt", `${metrics.technicalDebtRatio || 0}%`],
+  ];
+
+  const tooltipStyle = {
+    backgroundColor: "#ffffff",
+    border: "1px solid #e0e0e0",
+    color: "#161616",
+  };
 
   return (
     <div className="space-y-6">
-      {/* Quality Score */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Overall Quality Score</h3>
-        <div className="flex items-center justify-center">
-          <ResponsiveContainer width="100%" height={200}>
+      <div className="border border-[#e0e0e0] bg-white">
+        <div className="border-b border-[#e0e0e0] bg-[#161616] px-6 py-4">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-[#78a9ff]">
+            IBM Code Metrics
+          </p>
+          <h3 className="mt-1 text-xl font-semibold text-white">
+            Overall Quality Score
+          </h3>
+        </div>
+
+        <div className="p-6">
+          <ResponsiveContainer width="100%" height={220}>
             <PieChart>
               <Pie
                 data={qualityData}
                 cx="50%"
                 cy="50%"
-                innerRadius={60}
-                outerRadius={80}
-                fill="#8884d8"
+                innerRadius={65}
+                outerRadius={85}
                 dataKey="value"
                 startAngle={90}
                 endAngle={-270}
               >
-                <Cell fill="#10b981" />
-                <Cell fill="#e5e7eb" />
+                <Cell fill="#0f62fe" />
+                <Cell fill="#e0e0e0" />
               </Pie>
-              <Tooltip />
+              <Tooltip contentStyle={tooltipStyle} />
             </PieChart>
           </ResponsiveContainer>
-        </div>
-        <div className="text-center">
-          <p className="text-4xl font-bold text-gray-900">{metrics.qualityScore || 0}%</p>
-          <p className="text-sm text-gray-600 mt-1">Code Quality Score</p>
+
+          <div className="text-center">
+            <p className="text-5xl font-semibold text-[#161616]">
+              {qualityScore}%
+            </p>
+            <p className="mt-1 text-sm text-[#525252]">Code Quality Score</p>
+          </div>
         </div>
       </div>
 
-      {/* Complexity Metrics */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Complexity Metrics</h3>
-        <ResponsiveContainer width="100%" height={250}>
+      <div className="border border-[#e0e0e0] bg-white p-6">
+        <h3 className="mb-4 text-xl font-semibold text-[#161616]">
+          Complexity Metrics
+        </h3>
+
+        <ResponsiveContainer width="100%" height={260}>
           <BarChart data={complexityData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
-            <Bar dataKey="value" fill="#0ea5e9" />
+            <CartesianGrid stroke="#e0e0e0" />
+            <XAxis dataKey="name" stroke="#525252" />
+            <YAxis stroke="#525252" />
+            <Tooltip contentStyle={tooltipStyle} />
+            <Bar dataKey="value" fill="#0f62fe" />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      {/* Code Metrics */}
-      <div className="bg-white rounded-lg shadow-md p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Code Metrics</h3>
-        <ResponsiveContainer width="100%" height={250}>
+      <div className="border border-[#e0e0e0] bg-white p-6">
+        <h3 className="mb-4 text-xl font-semibold text-[#161616]">
+          Code Metrics
+        </h3>
+
+        <ResponsiveContainer width="100%" height={260}>
           <BarChart data={codeMetricsData}>
-            <CartesianGrid strokeDasharray="3 3" />
-            <XAxis dataKey="name" />
-            <YAxis />
-            <Tooltip />
-            <Legend />
-            <Bar dataKey="value" fill="#10b981" />
+            <CartesianGrid stroke="#e0e0e0" />
+            <XAxis dataKey="name" stroke="#525252" />
+            <YAxis stroke="#525252" />
+            <Tooltip contentStyle={tooltipStyle} />
+            <Bar dataKey="value" fill="#24a148" />
           </BarChart>
         </ResponsiveContainer>
       </div>
 
-      {/* Additional Metrics Grid */}
-      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Functions</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.functionCount || 0}</p>
-        </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Classes</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.classCount || 0}</p>
-        </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Maintainability</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.maintainabilityIndex || 0}%</p>
-        </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Test Coverage</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.testCoverage || 0}%</p>
-        </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Duplication</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.duplicationPercentage || 0}%</p>
-        </div>
-        <div className="bg-white rounded-lg shadow-md p-4">
-          <p className="text-sm text-gray-600 mb-1">Technical Debt</p>
-          <p className="text-2xl font-bold text-gray-900">{metrics.technicalDebtRatio || 0}%</p>
-        </div>
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        {metricCards.map(([label, value]) => (
+          <div key={label} className="border border-[#e0e0e0] bg-white p-5">
+            <p className="mb-2 text-sm text-[#525252]">{label}</p>
+            <p className="text-3xl font-semibold text-[#161616]">{value}</p>
+          </div>
+        ))}
       </div>
     </div>
   );
 };
 
 export default MetricsChart;
-
-// Made with Bob

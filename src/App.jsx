@@ -4,6 +4,7 @@ import HomePage from './pages/HomePage';
 import AnalyzePage from './pages/AnalyzePage';
 import ResultsPage from './pages/ResultsPage';
 import Navigation from './components/Navigation';
+import Footer from './components/Footer';
 
 function App() {
   return (
@@ -15,6 +16,7 @@ function App() {
           <Route path="/analyze" element={<AnalyzePage />} />
           <Route path="/results/:jobId" element={<ResultsPage />} />
         </Routes>
+        <Footer />
       </div>
     </Router>
   );

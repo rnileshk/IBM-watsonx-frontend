@@ -1,124 +1,179 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowRight, Shield, Zap, Target, Code2 } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import {
+  ArrowRight,
+  Shield,
+  Zap,
+  Target,
+  Code2,
+  FileSearch,
+  BarChart3,
+  Sparkles,
+} from "lucide-react";
 
 const HomePage = () => {
   const features = [
     {
-      icon: <Shield className="h-8 w-8 text-primary-600" />,
-      title: 'Security Analysis',
-      description: 'Detect security vulnerabilities and potential threats in your codebase.',
+      icon: <Shield className="h-6 w-6 text-[#0f62fe]" />,
+      title: "Security Analysis",
+      description: "Detect vulnerabilities, risky patterns, and security issues.",
     },
     {
-      icon: <Target className="h-8 w-8 text-primary-600" />,
-      title: 'Quality Metrics',
-      description: 'Analyze code quality, complexity, and maintainability metrics.',
+      icon: <Target className="h-6 w-6 text-[#0f62fe]" />,
+      title: "Quality Metrics",
+      description: "Analyze complexity, maintainability, and code health.",
     },
     {
-      icon: <Zap className="h-8 w-8 text-primary-600" />,
-      title: 'AI-Powered Insights',
-      description: 'Leverage IBM watsonx.ai for intelligent code analysis and recommendations.',
+      icon: <Zap className="h-6 w-6 text-[#0f62fe]" />,
+      title: "AI-Powered Insights",
+      description: "Generate smart recommendations using IBM watsonx.ai.",
     },
     {
-      icon: <Code2 className="h-8 w-8 text-primary-600" />,
-      title: 'Multi-Language Support',
-      description: 'Support for Java, Python, JavaScript, and more programming languages.',
+      icon: <Code2 className="h-6 w-6 text-[#0f62fe]" />,
+      title: "Multi-Language Support",
+      description: "Analyze Java, JavaScript, Python, and more.",
     },
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-primary-50 to-blue-100">
-      {/* Hero Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center">
-          <h1 className="text-5xl font-bold text-gray-900 mb-6">
-            IBM Code Analyzer
-          </h1>
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            Advanced code analysis powered by IBM watsonx.ai. Detect security vulnerabilities,
-            analyze code quality, and get intelligent recommendations for your codebase.
-          </p>
-          <div className="flex justify-center gap-4">
-            <Link
-              to="/analyze"
-              className="inline-flex items-center px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white font-semibold rounded-lg transition-colors duration-200 shadow-lg"
-            >
-              Start Analysis
-              <ArrowRight className="ml-2 h-5 w-5" />
-            </Link>
-            <a
-              href="https://github.com/ibm"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center px-6 py-3 bg-white hover:bg-gray-50 text-gray-800 font-semibold rounded-lg transition-colors duration-200 shadow-lg"
-            >
-              View Documentation
-            </a>
+    <div className="min-h-screen bg-[#f4f4f4] py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        
+        {/* Hero */}
+        <div className="mb-6 border border-[#e0e0e0] bg-white">
+          <div className="bg-[#161616] px-6 py-12">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-[0.25em] text-[#78a9ff]">
+              IBM watsonx Code Intelligence
+            </p>
+
+            <div className="max-w-4xl">
+              <h1 className="text-4xl font-semibold text-white md:text-5xl">
+                IBM Code Analyzer
+              </h1>
+
+              <p className="mt-5 max-w-3xl text-lg text-[#c6c6c6]">
+                Analyze your code using AI-powered security, quality, and
+                architecture intelligence. Get findings, metrics, and
+                recommendations in one professional report.
+              </p>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  to="/analyze"
+                  className="inline-flex items-center bg-[#0f62fe] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#0353e9]"
+                >
+                  Start Analysis
+                  <ArrowRight className="ml-2 h-5 w-5" />
+                </Link>
+
+                <a
+                  href="https://github.com/ibm"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center border border-[#8d8d8d] bg-white px-6 py-3 text-sm font-semibold text-[#161616] transition hover:bg-[#e8e8e8]"
+                >
+                  View Documentation
+                </a>
+              </div>
+            </div>
+          </div>
+
+          {/* Hero Metrics */}
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            <div className="border-b border-r border-[#e0e0e0] p-5 md:border-b-0">
+              <FileSearch className="mb-3 h-6 w-6 text-[#0f62fe]" />
+              <p className="text-sm font-semibold text-[#161616]">
+                Repository Scan
+              </p>
+              <p className="mt-1 text-sm text-[#525252]">
+                Analyze full Git repositories.
+              </p>
+            </div>
+
+            <div className="border-b border-r border-[#e0e0e0] p-5 md:border-b-0">
+              <BarChart3 className="mb-3 h-6 w-6 text-[#0f62fe]" />
+              <p className="text-sm font-semibold text-[#161616]">
+                Metrics Dashboard
+              </p>
+              <p className="mt-1 text-sm text-[#525252]">
+                View quality and complexity data.
+              </p>
+            </div>
+
+            <div className="p-5">
+              <Sparkles className="mb-3 h-6 w-6 text-[#0f62fe]" />
+              <p className="text-sm font-semibold text-[#161616]">
+                AI Recommendations
+              </p>
+              <p className="mt-1 text-sm text-[#525252]">
+                Get actionable improvement guidance.
+              </p>
+            </div>
           </div>
         </div>
 
-        {/* Features Grid */}
-        <div className="mt-20 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Features */}
+        <div className="mb-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature, index) => (
-            <div
-              key={index}
-              className="bg-white rounded-lg shadow-md p-6 hover:shadow-xl transition-shadow duration-200"
-            >
+            <div key={index} className="border border-[#e0e0e0] bg-white p-5">
               <div className="mb-4">{feature.icon}</div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+
+              <h3 className="mb-2 text-base font-semibold text-[#161616]">
                 {feature.title}
               </h3>
-              <p className="text-gray-600">{feature.description}</p>
+
+              <p className="text-sm text-[#525252]">{feature.description}</p>
             </div>
           ))}
         </div>
 
-        {/* How It Works Section */}
-        <div className="mt-20 bg-white rounded-lg shadow-md p-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-8 text-center">
-            How It Works
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">1</span>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+        {/* How It Works */}
+        <div className="border border-[#e0e0e0] bg-white">
+          <div className="border-b border-[#e0e0e0] px-6 py-5">
+            <h2 className="text-2xl font-semibold text-[#161616]">
+              How it works
+            </h2>
+            <p className="mt-1 text-sm text-[#525252]">
+              A simple three-step flow from code input to AI-powered report.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3">
+            <div className="border-b border-r border-[#e0e0e0] p-6 md:border-b-0">
+              <p className="mb-3 text-3xl font-semibold text-[#0f62fe]">01</p>
+              <h3 className="mb-2 font-semibold text-[#161616]">
                 Submit Code
               </h3>
-              <p className="text-gray-600">
-                Provide a Git repository URL or paste your code directly
+              <p className="text-sm text-[#525252]">
+                Provide a Git URL, paste raw code, or upload a Java/ZIP file.
               </p>
             </div>
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">2</span>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+
+            <div className="border-b border-r border-[#e0e0e0] p-6 md:border-b-0">
+              <p className="mb-3 text-3xl font-semibold text-[#0f62fe]">02</p>
+              <h3 className="mb-2 font-semibold text-[#161616]">
                 AI Analysis
               </h3>
-              <p className="text-gray-600">
-                Our AI analyzes security, quality, and provides insights
+              <p className="text-sm text-[#525252]">
+                The system scans security, quality, complexity, and architecture.
               </p>
             </div>
-            <div className="text-center">
-              <div className="bg-primary-100 rounded-full w-16 h-16 flex items-center justify-center mx-auto mb-4">
-                <span className="text-2xl font-bold text-primary-600">3</span>
-              </div>
-              <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Get Results
+
+            <div className="p-6">
+              <p className="mb-3 text-3xl font-semibold text-[#0f62fe]">03</p>
+              <h3 className="mb-2 font-semibold text-[#161616]">
+                Review Results
               </h3>
-              <p className="text-gray-600">
-                Review detailed findings and actionable recommendations
+              <p className="text-sm text-[#525252]">
+                View findings, metrics, AI insights, and download your report.
               </p>
             </div>
           </div>
         </div>
+
       </div>
     </div>
   );
 };
 
 export default HomePage;
-
-// Made with Bob
